@@ -3,7 +3,7 @@
 Animated video wallpapers for [Omarchy](https://omarchy.org), with a visual picker and a bar that
 matches the scene.
 
-- **Visual picker.** SUPER+SPACE → Style → Live wallpaper opens a carousel. The big card in the
+- **Visual picker.** SUPER+SPACE → Appearance → Live wallpaper opens a carousel. The big card in the
   middle plays the real video, smaller cards show the other scenes, and nothing changes until you
   press **Save**.
 - **Follows a schedule.** The included pack changes scene with the five daily prayer times. Packs can
@@ -25,7 +25,7 @@ The installer:
 
 1. installs `mpvpaper` (from the AUR) plus `python` and `ffmpeg` if they're missing,
 2. puts the `live-wallpaper` command in `~/.local/bin`,
-3. installs the picker into the Omarchy shell and adds **Style → Live wallpaper** and **Style → Match bar** to the menu,
+3. installs the picker into the Omarchy shell and adds **Appearance → Live wallpaper** and **Appearance → Match bar** to the menu,
 4. starts a small background loop at login (`~/.config/hypr/autostart.lua`) and starts it now,
 5. turns off Omarchy's static background, which would otherwise cover the video.
 

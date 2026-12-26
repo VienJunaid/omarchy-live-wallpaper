@@ -109,7 +109,7 @@ if ! python3 -c "import json,sys; sys.exit(0 if 'omarchy.background' in json.loa
   say "Turned off Omarchy's static background (it would cover the video)"
 fi
 
-# ---- 6. menu entries: SUPER+SPACE > Style > Live wallpaper / Bar matches wallpaper
+# ---- 6. menu entries: SUPER+SPACE > Appearance > Live wallpaper / Bar matches wallpaper
 mkdir -p "$(dirname "$MENU_FILE")"
 [[ -f $MENU_FILE ]] || printf '{\n}\n' > "$MENU_FILE"
 backup "$MENU_FILE"
@@ -120,8 +120,8 @@ s = open(path, encoding="utf-8").read()
 s = re.sub(r"\n?[ \t]*// " + re.escape(begin) + r".*?// " + re.escape(end) + r"[^\n]*", "", s, flags=re.S)
 block = (
     f'\n  // {begin} (managed by install.sh - remove with uninstall.sh)\n'
-    '  "style.live-wallpaper": {"icon": "\U000f0567", "label": "Live wallpaper", "description": "Preview the live wallpapers and pick one", "aliases": ["live-wallpaper", "wallpaper-video"], "action": "$HOME/.local/bin/live-wallpaper pick"},\n'
-    '  "style.live-wallpaper-bar": {"icon": "\U000f03d8", "label": "Match bar", "description": "Bar colours follow the live wallpaper", "aliases": ["bar-style"], "action": "$HOME/.local/bin/live-wallpaper bar toggle", "checked": "[ \\"$($HOME/.local/bin/live-wallpaper bar)\\" = match ]"},\n'
+    '  "appearance.live-wallpaper": {"icon": "\U000f0567", "label": "Live wallpaper", "description": "Preview the live wallpapers and pick one", "aliases": ["live-wallpaper", "wallpaper-video"], "action": "$HOME/.local/bin/live-wallpaper pick"},\n'
+    '  "appearance.live-wallpaper-bar": {"icon": "\U000f03d8", "label": "Match bar", "description": "Bar colours follow the live wallpaper", "aliases": ["bar-style"], "action": "$HOME/.local/bin/live-wallpaper bar toggle", "checked": "[ \\"$($HOME/.local/bin/live-wallpaper bar)\\" = match ]"},\n'
     f'  // {end}'
 )
 i = s.index("{")
@@ -129,7 +129,7 @@ i = s.index("{")
 s = s[: i + 1] + block + s[i + 1 :]
 open(path, "w", encoding="utf-8").write(s)
 PY
-say "Added the menu entries (Style > Live wallpaper)"
+say "Added the menu entries (Appearance > Live wallpaper)"
 
 # ---- 7. start at login
 HYPR_LUA="$HOME/.config/hypr/autostart.lua"
@@ -162,5 +162,5 @@ sleep 3
 echo
 "$BIN" doctor || true
 echo
-say "Done. Open the picker with SUPER+SPACE > Style > Live wallpaper (or run: live-wallpaper)."
+say "Done. Open the picker with SUPER+SPACE > Appearance > Live wallpaper (or run: live-wallpaper)."
 say "Add your own wallpapers: see $SRC/docs/creating-a-pack.md"

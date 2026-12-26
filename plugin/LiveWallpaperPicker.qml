@@ -16,7 +16,7 @@ import qs.Ui
 //
 // Data comes from `live-wallpaper list --json`, which discovers every video in every installed
 // pack - so a new wallpaper appears here with no change to this file.
-// Opened via `live-wallpaper` / SUPER+SPACE > Style > Live wallpaper.
+// Opened via `live-wallpaper` / SUPER+SPACE > Appearance > Live wallpaper.
 Item {
   id: root
 
